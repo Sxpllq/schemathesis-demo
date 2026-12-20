@@ -1,0 +1,25 @@
+# Учебная конфигурация: CLI и pytest используют одну и ту же конфигурацию проверок.
+# Продолжаем тестирование после первого сбоя, чтобы увидеть оба дефекта.
+continue-on-failure = true
+
+# Генерируем допустимые данные по OpenAPI; фиксируем режим генерации.
+[generation]
+mode = "positive"
+max-examples = 30
+deterministic = true
+database = "none"
+
+# Проверяем примеры из схемы (если есть), границы и сгенерированные значения.
+[phases]
+examples.enabled = true
+coverage.enabled = true
+fuzzing.enabled = true
+stateful.enabled = false
+
+# Оставляем четыре проверки, которые разбираются в README.
+[checks]
+enabled = false
+not_a_server_error.enabled = true
+status_code_conformance.enabled = true
+content_type_conformance.enabled = true
+response_schema_conformance.enabled = true

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.schemathesis/
+schemathesis-report/
+reports/
+*.log
+.env
+.env.*
